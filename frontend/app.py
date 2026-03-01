@@ -10,6 +10,8 @@ if st.button("Summarize"):
         "http://localhost:8000/summarize/",
         data={"text": user_input}
     )
+    print("Status code:", response.status_code)
+    print("Response text:", response.text)
     summary = response.json().get("summary", "Error generating summary.")
     st.subheader("Summary:")
     st.write(summary)
